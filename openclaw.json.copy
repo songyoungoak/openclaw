@@ -20,6 +20,9 @@
       "token": "7b0af58a8c592091e79a4c9f406c0f868c7bc8efcb68722954136e2a2c7bc701"
     },
     "bind": "loopback",
+    "controlUi": {
+      "allowedOrigins": ["http://localhost:5173"]
+    },
     "mode": "local",
     "nodes": {
       "denyCommands": [
