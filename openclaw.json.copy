@@ -62,7 +62,7 @@
   "models": {
     "providers": {
       "ollama": {
-        "api": "openai-completions",
+        "api": "ollama",
         "apiKey": "ollama-local",
         "baseUrl": "http://host.docker.internal:11434/v1",
         "models": [
