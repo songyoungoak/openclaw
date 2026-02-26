@@ -285,7 +285,7 @@ async function discoverVllmModels(
       signal: AbortSignal.timeout(5000),
     });
     if (!response.ok) {
-      log.warn(`Failed to discover vLLM models: ${response.status}`);
+      log.warn(`vLLM models 접속에 실패했습니다2. 접속URL은 다음과 같습니다. (${url}): ${response.status}`);
       return [];
     }
     const data = (await response.json()) as VllmModelsResponse;
@@ -314,7 +314,7 @@ async function discoverVllmModels(
         } satisfies ModelDefinitionConfig;
       });
   } catch (error) {
-    log.warn(`Failed to discover vLLM models: ${String(error)}`);
+    log.warn(`vLLM models 접속에 실패했습니다33. 접속URL은 다음과 같습니다. (${url}): ${String(error)}`);
     return [];
   }
 }

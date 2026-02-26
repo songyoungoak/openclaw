@@ -1,0 +1,122 @@
+{
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "ollama/qwen3-coder:30b"
+      },
+      "sandbox": {
+        "mode": "off"
+      },
+      "workspace": "/home/node/.openclaw/workspace"
+    }
+  },
+  "commands": {
+    "native": true,
+    "nativeSkills": true
+  },
+  "gateway": {
+    "auth": {
+      "mode": "token",
+      "token": "7b0af58a8c592091e79a4c9f406c0f868c7bc8efcb68722954136e2a2c7bc701"
+    },
+    "bind": "loopback",
+    "mode": "local",
+    "nodes": {
+      "denyCommands": [
+        "camera.snap",
+        "camera.clip"
+      ]
+    },
+    "port": 18789,
+    "tailscale": {
+      "mode": "off",
+      "resetOnExit": false
+    }
+  },
+  "hooks": {
+    "internal": {
+      "enabled": true,
+      "entries": {
+        "boot-md": {
+          "enabled": true
+        },
+        "bootstrap-extra-files": {
+          "enabled": true
+        },
+        "command-logger": {
+          "enabled": true
+        },
+        "session-memory": {
+          "enabled": true
+        }
+      }
+    }
+  },
+  "meta": {
+    "lastTouchedAt": "2026-02-17T08:48:33.825Z",
+    "lastTouchedVersion": "2026.2.14"
+  },
+  "models": {
+    "providers": {
+      "ollama": {
+        "api": "openai-completions",
+        "apiKey": "ollama-local",
+        "baseUrl": "http://host.docker.internal:11434/v1",
+        "models": [
+          {
+            "contextWindow": 131072,
+            "cost": {
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "input": 0,
+              "output": 0
+            },
+            "id": "qwen2.5-coder:7b",
+            "input": [
+              "text"
+            ],
+            "maxTokens": 16384,
+            "name": "qwen2.5-coder:7b",
+            "reasoning": false
+          },
+          {
+            "contextWindow": 131072,
+            "cost": {
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "input": 0,
+              "output": 0
+            },
+            "id": "qwen3-coder:30b",
+            "input": [
+              "text"
+            ],
+            "maxTokens": 16384,
+            "name": "qwen3-coder:30b",
+            "reasoning": false
+          }
+        ]
+      },
+      "vllm": {
+        "baseUrl": "http://invalid.local",
+        "models": []
+      }
+    }
+    },
+    "tools": {
+      "web": {
+        "fetch": {
+          "enabled": true
+        },
+        "search": {
+          "enabled": false
+        }
+      }
+    },
+    "wizard": {
+      "lastRunAt": "2026-02-17T08:48:33.815Z",
+      "lastRunCommand": "configure",
+      "lastRunMode": "local",
+      "lastRunVersion": "2026.2.14"
+    }
+  }

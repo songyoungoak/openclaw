@@ -2,19 +2,60 @@ FROM debian:bookworm-slim@sha256:98f4b71de414932439ac6ac690d7060df1f27161073c503
 
 ENV DEBIAN_FRONTEND=noninteractive
 
+# 1. Install system dependencies, including gnupg for adding repos
 RUN apt-get update \
   && apt-get install -y --no-install-recommends \
-    bash \
-    ca-certificates \
-    curl \
-    git \
-    jq \
-    python3 \
-    ripgrep \
+  bash \
+  ca-certificates \
+  curl \
+  git \
+  jq \
+  python3 \
+  ripgrep \
+  gnupg \
+  build-essential \
+  unzip \
   && rm -rf /var/lib/apt/lists/*
 
+# 2. Install Node.js v22
+RUN curl -fsSL https://deb.nodesource.com/setup_22.x | bash - \
+  && apt-get install -y --no-install-recommends nodejs
+
+# 3. Install Bun (from main Dockerfile)
+RUN curl -fsSL https://bun.sh/install | bash
+ENV PATH="/root/.bun/bin:${PATH}"
+
+# 4. Enable corepack (for pnpm)
+RUN corepack enable
+
+# 5. Create a non-root user 'sandbox'
 RUN useradd --create-home --shell /bin/bash sandbox
+
+# 6. Set up the application directory
+WORKDIR /home/sandbox
+RUN chown sandbox:sandbox /home/sandbox
+
+# 7. Copy dependency definitions
+COPY --chown=sandbox:sandbox package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
+COPY --chown=sandbox:sandbox ui/package.json ./ui/package.json
+COPY --chown=sandbox:sandbox patches ./patches
+COPY --chown=sandbox:sandbox scripts ./scripts
+COPY --chown=sandbox:sandbox openclaw.json.copy /home/node/.openclaw/openclaw.json
+
+
+# 8. Switch to the non-root user and install dependencies
+USER sandbox
+RUN pnpm install --frozen-lockfile
+
+# 9. Copy the rest of the application source code
+COPY --chown=sandbox:sandbox . .
+
+# 10. Build the application
+RUN pnpm build
+ENV OPENCLAW_PREFER_PNPM=1
+RUN pnpm ui:build
+
+# 11. Set final user and default command
 USER sandbox
 WORKDIR /home/sandbox
-
 CMD ["sleep", "infinity"]
