@@ -3,7 +3,7 @@
     "defaults": {
       "timeoutSeconds": 1800,
       "model": {
-        "primary": "ollama/qwen3-coder:30b"
+        "primary": "ollama/llama3:latest"
       },
       "sandbox": {
         "mode": "off"

@@ -517,6 +517,11 @@ export function createOllamaStreamFn(baseUrl: string): StreamFn {
           message: assistantMessage,
         });
       } catch (err) {
+        const description =
+          err instanceof Error
+            ? `${err.message}${err.cause ? ` (cause: ${String(err.cause)})` : ""}`
+            : String(err);
+        log.warn(`Ollama API request failed 네트워크실패: ${description}`);
         const errorMessage = err instanceof Error ? err.message : String(err);
         stream.push({
           type: "error",

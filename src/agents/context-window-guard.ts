@@ -1,6 +1,7 @@
 import type { OpenClawConfig } from "../config/config.js";
 
-export const CONTEXT_WINDOW_HARD_MIN_TOKENS = 16_000;
+export const CONTEXT_WINDOW_HARD_MIN_TOKENS = 8_000;
+export const CONTEXT_WINDOW_HARD_MIN_TOKENS_DEFAULT = 16_000;
 export const CONTEXT_WINDOW_WARN_BELOW_TOKENS = 32_000;
 
 export type ContextWindowSource = "model" | "modelsConfig" | "agentContextTokens" | "default";
