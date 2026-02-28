@@ -113,6 +113,7 @@ export function buildEmbeddedRunPayloads(params: {
   replyToTag?: boolean;
   replyToCurrent?: boolean;
 }> {
+  console.log(`[OpenClaw-Debug] 최종 응답 조립 중... 모델이 생성한 텍스트: ${JSON.stringify(params.assistantTexts)}`);
   const replyItems: Array<{
     text: string;
     media?: string[];

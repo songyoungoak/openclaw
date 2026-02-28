@@ -3,7 +3,7 @@
     "defaults": {
       "timeoutSeconds": 1800,
       "model": {
-        "primary": "ollama/llama3:latest"
+        "primary": "ollama/qwen2.5-coder:7b"
       },
       "sandbox": {
         "mode": "off"
@@ -63,7 +63,7 @@
   "models": {
     "providers": {
       "ollama": {
-        "api": "ollama",
+        "api": "openai-completions",
         "apiKey": "ollama-local",
         "baseUrl": "http://host.docker.internal:11434/v1",
         "models": [

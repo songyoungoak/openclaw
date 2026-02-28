@@ -947,7 +947,7 @@ export function attachGatewayWsMessageHandler(params: {
 
         if (isWebchatConnect(connectParams)) {
           logWsControl.info(
-            `webchat connected conn=${connId} remote=${remoteAddr ?? "?"} client=${clientLabel} ${connectParams.client.mode} v${connectParams.client.version}`,
+            `웹챗 연결됨 conn=${connId} remote=${remoteAddr ?? "?"} client=${clientLabel} ${connectParams.client.mode} v${connectParams.client.version}`,
           );
         }
 
