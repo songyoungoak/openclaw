@@ -1,5 +1,6 @@
 TODO
-1.scroll_and_capture.mjs 를 수동으로 실행시키는 배치스크립트를 만들것
+1.scroll_and_capture.mjs 를 활용해서 수동으로 실행시키는 배치스크립트를 만들것
+    즉, scroll_and_capture.mjs는 건들지말고, scroll_and_capture.mjs를 복사해서 naver_scroll_and_capture.mjs를 만들고, naver_scroll_and_capture.mjs를 활용하는 배치를 만들자.
 2.배치스크립트는 /Users/song/git-repo/openclaw/batch/naver_image_capture.sh 라는 이름으로 만들것.
 3.scroll_and_capture.mjs에서 이미지를 저장하는 폴더를 /Users/song/git-repo/tcg_card_db/captures/naver 로 바꿀것.
 4.즉, 내가 직접 naver_image_capture.sh를 실행시키면 크롬을 실행한후 네이버에 접속해서 해당 내용을 스크롤하면서 이미지를 저장하는 기능이 실행될것.

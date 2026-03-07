@@ -1,4 +1,4 @@
-TODO
+TODO  예정. 이건 아직 하지마. 나중에 지시할거야.
 
 1. 아래 URL을 열것 (부모창)
 https://www.pokemon-card.com/card-search/index.php?keyword=&se_ta=pokemon&regulation_sidebar_form=all&sc_hp_s=&sc_hp_e=&sc_run_away_s=0&sc_run_away_e=&pg=&illust=&sm_and_keyword=true&page=1
