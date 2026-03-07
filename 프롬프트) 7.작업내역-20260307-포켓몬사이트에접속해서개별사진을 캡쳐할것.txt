@@ -1,0 +1,15 @@
+TODO
+
+1. 아래 URL을 열것 (부모창)
+https://www.pokemon-card.com/card-search/index.php?keyword=&se_ta=pokemon&regulation_sidebar_form=all&sc_hp_s=&sc_hp_e=&sc_run_away_s=0&sc_run_away_e=&pg=&illust=&sm_and_keyword=true&page=1
+
+참고) 상기 URL을 열면 포켓몬 이미지들이 나오고 각 이미지를 클릭하면 팝업창이 열리는 구조다. (자식창)
+
+2. 부모창의 HTML을 분석하여, 각 이미지에 대하여 아래를 수행할것
+1) 부모창에 표시된 첫 이미지를 클릭할 것
+2) 클릭하면 표시되는 팝업창을 스크롤하여 이미지 캡쳐할 것
+3) 팝업창을 닫을것
+4) 부모창에 표시된 두번째 이미지를 클릭할것
+5) 클릭하면 표시되는 팝업창을 스크롤하여 이미지 캡쳐할 것
+6) 팝업창을 닫을것
+이렇게 부모창에 표시된 모든 이미지를 클릭하여 이미지를 캡쳐하고 팝업창을 닫는 동작을 반복할 것.
