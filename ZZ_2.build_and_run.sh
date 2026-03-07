@@ -62,4 +62,4 @@ echo "openclaw gateway가 PID: $GATEWAY_PID 로 시작되었습니다."
 echo "PID가 '$PID_FILE' 파일에 저장되었습니다."
 echo "로그는 'logs/gateway.log' 파일에서 확인할 수 있습니다."
 echo "tail -f logs/gateway.log 명령어로 실시간 로그를 확인하세요."
-tail -f logs/gateway.log  
+# tail -f logs/gateway.log  
