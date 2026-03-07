@@ -1,0 +1,40 @@
+**최근 변경사항 (2026-03-01 ~ 2026-03-07)**
+
+주요 변경사항 요약입니다:
+
+**🚀 기능**
+*   `ab5fcfcc0`: feat(gateway): 채널 기반 readiness probe 추가
+*   `03b9abab8`: feat(compaction): 압축 후 컨텍스트 섹션 설정 기능 추가
+*   `3d7bc5958`: feat(onboarding): 온보딩 플로우에 웹 검색 추가
+*   `fee91fefc`: feature(context): 사용자 정의 컨텍스트 관리를 지원하도록 플러그인 시스템 확장
+*   `36e2e04a3`: feat(nano-banana-pro): `generate_image.py`에 `--aspect-ratio` 플래그 추가
+*   `5d4b04040`: feat(openai): API 및 Codex OAuth에 gpt-5.4 지원 추가
+*   `71ec42127`: feat(hooks): 압축 라이프사이클 훅 발생
+*   `136ca87f7`: feat(mattermost): 대화형 버튼 지원 추가
+*   `230fea1ca`: feat(web-search): Perplexity를 네이티브 검색 API로 전환
+
+**✨ 수정**
+*   `2d52c88da`: fix(podman): /tmp가 디스크 기반이라고 가정하지 않도록 수정
+*   `3070fafec`: fix(venice): 기본 모델을 kimi-k2-5로 전환
+*   `adb9234d0`: fix(imessage): 내부 메타데이터 유출 및 NO_REPLY 증폭으로 인한 큐 오버플로우 방지
+*   `5320ee773`: fix(venice): 디스커버리 제한 및 도구 지원 강화
+*   `942c53e7f`: fix(agents): 어시스턴트 사용량이 없을 때 totalTokens 충돌 방지
+*   `48b3c4a04`: fix(auth): 설정되지 않은 소유자 세션을 ownerOnly 도구에 대해 소유자로 취급
+*   `d070c4409`: fix(gateway): 루트에 마운트된 제어 UI에서도 프로브 경로에 접근 가능하도록 유지
+*   `b12733395`: fix(feishu): 명시적 미디어 요청 타임아웃 복원
+*   `ff9719550`: Gateway: 경로 범위 설정 스키마 조회 추가
+
+**📚 문서**
+*   `864a1ecae`: docs: Feishu 타임아웃에 대한 변경 로그 항목 추가
+*   `7ce79c897`: docs: i18n 페이지의 깨진 대시보드 이미지 수정
+*   `151f26070`: docs: 컨텍스트 엔진
+
+**🤖 CI/도구**
+*   `b17baca87`: CI: Knip 데드코드 작업을 보고서 전용으로 활성화
+*   `768736dc1`: Tooling: Knip 워크스페이스 설정 추가
+*   `ec3df0dd8`: CI: 변경된 파일로 비밀 스캔 범위 지정
+
+**♻️ 리팩토링**
+*   `f014e255d`: refactor(agents): 장애 조치 HTTP 상태 분류 공유
+*   `4bd346932`: refactor(telegram): 사용하지 않는 웹훅 콜백 헬퍼 제거
+*   `ad9ceafec`: Chore: 의도치 않은 .DS_Store 아티팩트 제거
