@@ -1,0 +1,111 @@
+
+# 아래내용은 아이디어 차원이니 무시할것.
+
+
+#　참고)
+/Users/song/git-repo/openclaw/pocketmon_scroll_and_capture.mjs으로 포켓몬카드조회페이지에서 각 포켓몬상세페이지에 접근하여 해당 페이지를 캡쳐하는 성과를 확보했다
+
+(참고 : 0007.작업내역-20260307-포켓몬사이트에접속해서개별사진을 캡쳐할것.txt)
+
+/Users/song/git-repo/openclaw/scripts/html-crawler/crawl-html.mjs 를 통해 포켓몬상세페이지의 HTML을 확보하는 성과를 얻었다.
+결과물 : /Users/song/git-repo/tcg_card_db/captures/crawling/2026-03-08/pokemon_card_50090.html
+
+pokemon_card_50090.html에는 또한 포켓몬카드에 쓰여진 정보가 별도의 텍스트로  기술되어 있음이 확인되었다.
+
+번호	화면 위치/내용	추천 JSON Key	설명 및 데이터 타입 예시
+1	좌측 상단 (진화 단계)	evolution_stage	예: "1진화", "Stage 1"
+2	좌측 상단 (진화 전 이미지)	pre_evolution_image_ref	이미지 분석이라 텍스트 추출 불가할 수 있음. "Eevee" (포켓몬 이름으로 추론 요청)
+3	좌측 상단 (진화 조건 텍스트)	evolution_condition	예: "이브이에서 진화"
+4	상단 (카드 이름)	card_name	(핵심 Key) 예: "리피아", "Leafeon"
+5	우측 상단 (체력)	hp	예: 110 (Integer 변환 필요)
+6	우측 상단 (속성 아이콘)	element_type	예: "Grass", "풀"
+7	중앙 (메인 일러스트)	artwork_description	LLM에게 이미지 묘사를 요청하거나, 파일 처리 시 Crop 영역 좌표
+8	중앙 띠지 (도감 정보)	pokedex_specs	예: "전국도감 No.0470 신록포켓몬..."
+9	기술 비용 (아이콘)	attack_1_cost	예: ["Grass", "Colorless", "Colorless"] (배열 형태 추천)
+10	기술 이름	attack_1_name	예: "아로마윈드"
+11	기술 데미지	attack_1_damage	예: "90" (숫자가 없을 경우 null)
+12	기술 설명	attack_1_effect	예: "이 포켓몬의 특수 상태를..."
+13	좌측 하단 (약점)	weakness	예: {"type": "Fire", "value": "x2"}
+14	중앙 하단 (저항력)	resistance	예: null 또는 {"type": "None"}
+15	우측 하단 (후퇴 비용)	retreat_cost	예: 1 (아이콘 개수 카운트)
+16	좌측 하단 (메타 정보 묶음)	illustrator	https://www.artofpkm.com/illustrators
+17	좌측 하단 (메타 정보 묶음)	regulation_mark	
+18	좌측 하단 (메타 정보 묶음)	expansion_mark	
+19	좌측 하단 (메타 정보 묶음)	card_number	
+20	우측 하단 (플레이버 텍스트)	flavor_text	예: "맑게 갠 날에 자고 있는..."
+21	최하단 (저작권)	copyright	예: "©2023 Pokemon..."
+22. 포켓몬카드이미지의 URL
+
+
+상기 성과를 통해 나는 다음의 목표를 달성하고 싶다.
+
+1.
+포켓몬카드조회페이지를 순차적으로 접근할것.
+https://www.pokemon-card.com/card-search/index.php?keyword=&se_ta=pokemon&regulation_sidebar_form=all&sc_hp_s=&sc_hp_e=&sc_run_away_s=0&sc_run_away_e=&pg=&illust=&sm_and_keyword=true&page=1
+https://www.pokemon-card.com/card-search/index.php?keyword=&se_ta=pokemon&regulation_sidebar_form=all&sc_hp_s=&sc_hp_e=&sc_run_away_s=0&sc_run_away_e=&pg=&illust=&sm_and_keyword=true&page=2
+:
+https://www.pokemon-card.com/card-search/index.php?keyword=&se_ta=pokemon&regulation_sidebar_form=all&sc_hp_s=&sc_hp_e=&sc_run_away_s=0&sc_run_away_e=&pg=&illust=&sm_and_keyword=true&page=439 까지
+
+2.
+각각의 포켓몬카드조회페이지에 대해서 개별 포켓몬 상세페이지를 열어 HTML을 분석하여, 아래내용을 추출할것
+번호	화면 위치/내용	추천 JSON Key	설명 및 데이터 타입 예시
+1	좌측 상단 (진화 단계)	evolution_stage	예: "1진화", "Stage 1"
+2	좌측 상단 (진화 전 이미지)	pre_evolution_image_ref	이미지 분석이라 텍스트 추출 불가할 수 있음. "Eevee" (포켓몬 이름으로 추론 요청)
+3	좌측 상단 (진화 조건 텍스트)	evolution_condition	예: "이브이에서 진화"
+4	상단 (카드 이름)	card_name	(핵심 Key) 예: "리피아", "Leafeon"
+5	우측 상단 (체력)	hp	예: 110 (Integer 변환 필요)
+6	우측 상단 (속성 아이콘)	element_type	예: "Grass", "풀"
+7	중앙 (메인 일러스트)	artwork_description	LLM에게 이미지 묘사를 요청하거나, 파일 처리 시 Crop 영역 좌표
+8	중앙 띠지 (도감 정보)	pokedex_specs	예: "전국도감 No.0470 신록포켓몬..."
+9	기술 비용 (아이콘)	attack_1_cost	예: ["Grass", "Colorless", "Colorless"] (배열 형태 추천)
+10	기술 이름	attack_1_name	예: "아로마윈드"
+11	기술 데미지	attack_1_damage	예: "90" (숫자가 없을 경우 null)
+12	기술 설명	attack_1_effect	예: "이 포켓몬의 특수 상태를..."
+13	좌측 하단 (약점)	weakness	예: {"type": "Fire", "value": "x2"}
+14	중앙 하단 (저항력)	resistance	예: null 또는 {"type": "None"}
+15	우측 하단 (후퇴 비용)	retreat_cost	예: 1 (아이콘 개수 카운트)
+16	좌측 하단 (메타 정보 묶음)	illustrator	https://www.artofpkm.com/illustrators
+17	좌측 하단 (메타 정보 묶음)	regulation_mark	
+18	좌측 하단 (메타 정보 묶음)	expansion_mark	
+19	좌측 하단 (메타 정보 묶음)	card_number	
+20	우측 하단 (플레이버 텍스트)	flavor_text	예: "맑게 갠 날에 자고 있는..."
+21	최하단 (저작권)	copyright	예: "©2023 Pokemon..."
+22. 포켓몬카드이미지의 URL
+
+3.
+추출한내용을 바탕으로 다음을 실행할것
+1) 포켓몬이미지를 로컬에 다운로드
+2) 아래 항목을 JSON으로 로컬에 기록 (파일명은 포켓몬이름+카드)
+
+번호	화면 위치/내용	추천 JSON Key	설명 및 데이터 타입 예시
+1	좌측 상단 (진화 단계)	evolution_stage	예: "1진화", "Stage 1"
+2	좌측 상단 (진화 전 이미지)	pre_evolution_image_ref	이미지 분석이라 텍스트 추출 불가할 수 있음. "Eevee" (포켓몬 이름으로 추론 요청)
+3	좌측 상단 (진화 조건 텍스트)	evolution_condition	예: "이브이에서 진화"
+4	상단 (카드 이름)	card_name	(핵심 Key) 예: "리피아", "Leafeon"
+5	우측 상단 (체력)	hp	예: 110 (Integer 변환 필요)
+6	우측 상단 (속성 아이콘)	element_type	예: "Grass", "풀"
+7	중앙 (메인 일러스트)	artwork_description	LLM에게 이미지 묘사를 요청하거나, 파일 처리 시 Crop 영역 좌표
+8	중앙 띠지 (도감 정보)	pokedex_specs	예: "전국도감 No.0470 신록포켓몬..."
+9	기술 비용 (아이콘)	attack_1_cost	예: ["Grass", "Colorless", "Colorless"] (배열 형태 추천)
+10	기술 이름	attack_1_name	예: "아로마윈드"
+11	기술 데미지	attack_1_damage	예: "90" (숫자가 없을 경우 null)
+12	기술 설명	attack_1_effect	예: "이 포켓몬의 특수 상태를..."
+13	좌측 하단 (약점)	weakness	예: {"type": "Fire", "value": "x2"}
+14	중앙 하단 (저항력)	resistance	예: null 또는 {"type": "None"}
+15	우측 하단 (후퇴 비용)	retreat_cost	예: 1 (아이콘 개수 카운트)
+16	좌측 하단 (메타 정보 묶음)	illustrator	https://www.artofpkm.com/illustrators
+17	좌측 하단 (메타 정보 묶음)	regulation_mark	
+18	좌측 하단 (메타 정보 묶음)	expansion_mark	
+19	좌측 하단 (메타 정보 묶음)	card_number	
+20	우측 하단 (플레이버 텍스트)	flavor_text	예: "맑게 갠 날에 자고 있는..."
+21	최하단 (저작권)	copyright	예: "©2023 Pokemon..."
+22. 포켓몬카드이미지의 URL
+
+
+4. 상기요건을  openclaw가 지원하는 기능을 이용하여 쉘스크립트실행을 통해 실현가능토록 할것
+
+5. 쉡스크립트는 /Users/song/git-repo/openclaw/batch에 배치할것.
+
+6. 결과물은 /Users/song/git-repo/tcg_card_db/captures/crawling/포켓몬카드이름/card_number 로 폴더를 만들어 배치할것
+(결과물 : 포켓몬카드 + JSON카드)
+만일 중복된다면, /Users/song/git-repo/tcg_card_db/captures/crawling/포켓몬카드이름/card_number/001~999 로 만들어서 배치할것.

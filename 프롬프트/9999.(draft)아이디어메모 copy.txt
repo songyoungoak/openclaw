@@ -1,0 +1,56 @@
+
+# 아래내용은 아이디어 차원이니 무시할것.
+
+나는 개별 포켓몬카드에 대해  아래 항목을 저장한 구글스프레드시트를 각각 만들거야.
+
+첫번째시트는 아래 항목을 좀 비쥬얼하게 셀을 구성해서 만들어놓고자해.
+
+
+
+아래항목을 넣은 구글 스프레드시트를 만들어줘
+
+
+
+1. evolution_stage (진화 단계)
+
+2. pre_evolution_image_ref (진화 전 참조)
+
+3. evolution_condition (진화 조건 텍스트)
+
+4. card_name (카드 이름 - 핵심)
+
+5. hp (체력 - Integer)
+
+6. element_type (속성 아이콘)
+
+7. artwork_description (메인 일러스트 묘사용 빈 공간 - null)
+
+8. pokedex_specs (도감 정보 텍스트)
+
+9. attack_1_cost (기술 비용 배열)
+
+10. attack_1_name (기술 이름)
+
+11. attack_1_damage (기술 데미지)
+
+12. attack_1_effect (기술 설명)
+
+13. weakness (약점)
+
+14. resistance (저항력)
+
+15. retreat_cost (후퇴 비용 카운트 - Integer)
+
+16. illustrator (일러스트레이터)
+
+17. regulation_mark (레귤레이션 마크)
+
+18. expansion_mark (확장팩)
+
+19. card_number (카드 번호)
+
+20. flavor_text (플레이버 텍스트)
+
+21. copyright (저작권)
+
+22. image_url (포켓몬 카드 이미지 URL)

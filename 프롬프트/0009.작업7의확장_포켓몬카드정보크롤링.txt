@@ -1,0 +1,61 @@
+
+
+# 문서명: 0009.작업7의확장_포켓몬카드정보크롤링.txt
+# 작성목적: AI 코딩 에이전트에게 현재 진행 중인 포켓몬 카드 데이터베이스 크롤링 프로젝트의 목표, 아키텍처, 핵심 제약사항(Context)을 공유하기 위함.
+
+## 1. 프로젝트 개요 (Overview)
+- **목표:** 일본 포켓몬 카드 공식 사이트의 검색 결과 페이지(총 439페이지, 약 8,700여 장)를 순차적으로 탐색하며, 각 카드의 상세 데이터를 JSON으로 추출하고 원본 이미지를 로컬에 다운로드하여 자체 데이터베이스를 구축한다.
+- **선행 작업(성과):** 1) `pocketmon_scroll_and_capture.mjs`를 통한 상세 페이지 스크린샷 캡처 테스트 완료.
+  2) `crawl-html.mjs`를 통해 상세 페이지의 원본 HTML(`pokemon_card_50090.html`) 확보 완료 및 DOM 구조 분석 완료.
+- **현재 진행 중인 작업:** 분석된 DOM 구조를 바탕으로 대규모 자동화 크롤링 파이프라인(`crawl_pokemon_db.mjs`) 구축 및 실행.
+
+## 2. 결과물 저장 규칙 (Output Specification)
+- **저장 경로:** `/Users/song/git-repo/tcg_card_db/captures/crawling/{안전한포켓몬이름}/{카드번호}/`
+- **중복 처리:** 카드명과 번호가 완전히 동일한 폴더가 존재할 경우, 하위에 `001`, `002` ~ `999` 형식으로 서브 폴더를 생성하여 충돌을 방지한다.
+- **산출물:** 1) `{안전한포켓몬이름}_{카드번호}.json` (22개 항목의 상세 데이터)
+  2) `{안전한포켓몬이름}_{카드번호}.jpg` (fetch API를 사용해 다이렉트 다운로드된 원본 이미지)
+
+## 3. 핵심 시스템 아키텍처 (Architecture)
+- **도구:** Node.js, `execa` (프로세스 제어), `openclaw` CLI (브라우저 제어)
+- **진입점:** `/Users/song/git-repo/openclaw/batch/crawl_pokemon_db.sh` (OPENCLAW_STATE_DIR 환경변수 설정 후 Node.js 실행)
+- **메인 로직:** `/Users/song/git-repo/openclaw/batch/crawl_pokemon_db.mjs`
+- **크롤링 방식:** 브라우저를 띄워 상세 페이지에 진입한 뒤, `openclaw browser evaluate` 명령어를 통해 브라우저 내부에서 DOM 탐색 스크립트를 실행하여 JSON 스트링으로 결과를 반환받음.
+
+## 4. 🚨 AI 에이전트 필수 준수 규칙 (Critical Constraints) 🚨
+
+### Rule 1: 스코프 고립의 원칙 (Scope Isolation for DOM Parsing)
+- DOM을 탐색하는 함수(`extractUrls`, `extractCardData`)는 Node.js 환경이 아니라 **Openclaw 브라우저 내부(렌더러 프로세스)**에서 평가(evaluate)된다.
+- **절대 금지:** 브라우저 내부 실행용 함수 안에서 Node.js의 외부 변수, 모듈(`fs`, `path` 등), 상수를 절대 참조해서는 안 된다. (발생 시 ReferenceError로 크래시 됨)
+- **구현 방식:** VS Code 문법 체크를 유지하기 위해 독립된 자바스크립트 함수로 선언한 후, `JSON.stringify((${extractCardData.toString()})())` 형태로 변환하여 CLI로 넘긴다.
+
+### Rule 2: 타입스크립트 ESLint 엄격 준수 (restrict-template-expressions)
+- 현재 프로젝트는 ESLint 템플릿 리터럴 타입 검사가 매우 엄격하다.
+- `try...catch` 블록 등에서 발생한 `error`, `parseError`, `e` 객체 등 타입이 명확하지 않은 변수를 백틱(`` ` ``) 템플릿 리터럴 문자열 안에 넣을 때는 **반드시 `String(error)` 형태로 명시적 형변환(Casting)**을 해야 한다. (예: `console.error(\`오류: \${String(error)}\`)`)
+
+### Rule 3: 기준 HTML 컨텍스트
+- 상세 페이지의 DOM 셀렉터를 수정하거나 추가할 때는 반드시 다음 HTML 파일을 기준으로 삼는다.
+- **기준 파일:** `/Users/song/git-repo/tcg_card_db/captures/crawling/2026-03-08/pokemon_card_50090.html`
+
+## 5. 추출 대상 데이터 구조 (JSON Schema 22종)
+1. evolution_stage (진화 단계)
+2. pre_evolution_image_ref (진화 전 참조)
+3. evolution_condition (진화 조건 텍스트)
+4. card_name (카드 이름 - 핵심)
+5. hp (체력 - Integer)
+6. element_type (속성 아이콘)
+7. artwork_description (메인 일러스트 묘사용 빈 공간 - null)
+8. pokedex_specs (도감 정보 텍스트)
+9. attack_1_cost (기술 비용 배열)
+10. attack_1_name (기술 이름)
+11. attack_1_damage (기술 데미지)
+12. attack_1_effect (기술 설명)
+13. weakness (약점)
+14. resistance (저항력)
+15. retreat_cost (후퇴 비용 카운트 - Integer)
+16. illustrator (일러스트레이터)
+17. regulation_mark (레귤레이션 마크)
+18. expansion_mark (확장팩)
+19. card_number (카드 번호)
+20. flavor_text (플레이버 텍스트)
+21. copyright (저작권)
+22. image_url (포켓몬 카드 이미지 URL)
